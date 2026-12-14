@@ -12,7 +12,7 @@ import {
     ChevronRight,
     Bot
 } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 interface SidebarProps {
     collapsed: boolean;
@@ -20,6 +20,13 @@ interface SidebarProps {
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        navigate('/login');
+    };
+
     const navItems = [
         { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
         { icon: Briefcase, label: 'Projects', path: '/projects' },
@@ -36,17 +43,12 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
             {/* Logo Section */}
             <div className="p-8 mb-4">
                 <div className="flex items-center gap-4">
-                    <div className="relative group">
-                        {/* Decorative Gradient Circle */}
-                        <div className="absolute -inset-1 bg-gradient-primary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-300"></div>
-                        <div className="relative bg-white p-3 rounded-2xl shadow-sm text-primary-600 animate-float">
-                            <Bot size={24} strokeWidth={2.5} />
-                        </div>
+                    <div className="relative flex items-center justify-center w-10 h-10 shrink-0">
+                        <img src="/logo.png" alt="NexaAI Logo" className="w-full h-full object-contain" />
                     </div>
                     {!collapsed && (
-                        <div className="animate-fade-in">
-                            <span className="block text-lg font-black text-slate-900 tracking-tighter uppercase leading-none">AI PM</span>
-                            <span className="block text-xs font-bold text-primary-600 uppercase tracking-widest mt-1">Assistant</span>
+                        <div className="animate-fade-in flex flex-col justify-center">
+                            <span className="block text-2xl font-black text-slate-900 tracking-tighter leading-none">NEXA<span className="text-primary-600 border-b-2 border-primary-500 pb-0.5">AI</span></span>
                         </div>
                     )}
                 </div>
@@ -81,7 +83,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed }) => {
                     <Settings size={20} className="shrink-0" />
                     {!collapsed && <span>Settings</span>}
                 </NavLink>
-                <button className={`nav-link w-full text-rose-500 hover:text-rose-600 hover:bg-rose-50/50 ${collapsed ? 'justify-center px-0' : 'px-5 py-3.5'}`}>
+                <button onClick={handleLogout} className={`nav-link w-full text-rose-500 hover:text-rose-600 hover:bg-rose-50/50 ${collapsed ? 'justify-center px-0' : 'px-5 py-3.5'}`}>
                     <LogOut size={20} className="shrink-0" />
                     {!collapsed && <span>Logout</span>}
                 </button>

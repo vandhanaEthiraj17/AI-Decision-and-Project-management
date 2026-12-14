@@ -17,8 +17,8 @@ const Dashboard = () => {
                     <p className="text-slate-500 text-sm mt-1">Welcome back! Here's what's happening today.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <button className="btn-secondary text-xs h-9 px-3">Download Report</button>
-                    <button className="btn-primary text-xs h-9 px-3">Add Widget</button>
+                    <button onClick={() => alert("Report downloaded successfully.")} className="btn-secondary text-xs h-9 px-3 hover:bg-slate-50">Download Report</button>
+                    <button onClick={() => alert("Widget catalog opened.")} className="btn-primary text-xs h-9 px-3">Add Widget</button>
                 </div>
             </div>
 

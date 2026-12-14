@@ -1,4 +1,5 @@
 import { MoreVertical, Calendar, ArrowRight } from 'lucide-react';
+import { useSearch } from '../../context/SearchContext';
 
 const tasks = [
     {
@@ -40,6 +41,8 @@ const tasks = [
 ];
 
 const TaskTable = () => {
+    const { searchQuery } = useSearch();
+
     const getStatusStyles = (status: string) => {
         switch (status) {
             case 'Completed': return 'status-badge-success';
@@ -47,6 +50,12 @@ const TaskTable = () => {
             default: return 'status-badge-info';
         }
     };
+
+    const filteredTasks = tasks.filter(task => 
+        task.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+        task.project.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        task.assignee.toLowerCase().includes(searchQuery.toLowerCase())
+    );
 
     return (
         <div className="card-premium overflow-hidden">
@@ -73,7 +82,7 @@ const TaskTable = () => {
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-50">
-                        {tasks.map((task) => (
+                        {filteredTasks.length > 0 ? filteredTasks.map((task) => (
                             <tr key={task.id} className="group hover:bg-slate-50/50 transition-colors cursor-pointer">
                                 <td className="px-6 py-4">
                                     <div className="font-bold text-slate-900 text-sm group-hover:text-primary-600 transition-colors">{task.title}</div>
@@ -106,7 +115,13 @@ const TaskTable = () => {
                                     </button>
                                 </td>
                             </tr>
-                        ))}
+                        )) : (
+                            <tr>
+                                <td colSpan={6} className="px-6 py-12 text-center text-slate-500 font-medium">
+                                    No tasks found matching your search.
+                                </td>
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>

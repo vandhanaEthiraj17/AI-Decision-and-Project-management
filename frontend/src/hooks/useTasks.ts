@@ -6,7 +6,10 @@ export const useTasks = (projectId: string | undefined) => {
     const [loading, setLoading] = useState(true);
 
     const fetchTasks = async () => {
-        if (!projectId) return;
+        if (!projectId) {
+            setLoading(false);
+            return;
+        }
         try {
             setLoading(true);
             const response = await projectService.getTasks(projectId);

@@ -15,8 +15,12 @@ api.interceptors.request.use((config) => {
 });
 
 export const authService = {
-    login: (credentials: any) => api.post('/auth/login', credentials),
+    login: (credentials: any) => api.post('/auth/login', new URLSearchParams(credentials), {
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+    }),
     register: (userData: any) => api.post('/auth/register', userData),
+    verify: (data: any) => api.post('/auth/verify', data),
+    socialLogin: (data: any) => api.post('/auth/provider', data),
 };
 
 export const projectService = {

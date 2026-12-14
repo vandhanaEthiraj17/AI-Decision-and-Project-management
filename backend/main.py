@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="PM-AI Assistant API")
+app = FastAPI(title="NexaAI API")
 
 # Configure CORS
 # In production, specify exact origins
@@ -33,7 +33,7 @@ app.include_router(upload_router)
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to PM-AI Assistant API"}
+    return {"message": "Welcome to NexaAI API"}
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 8000))

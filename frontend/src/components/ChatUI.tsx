@@ -4,7 +4,7 @@ import { Send, Bot, Sparkles, Paperclip, Smile, MoreVertical } from 'lucide-reac
 
 const ChatUI = ({ projectId }: { projectId?: string }) => {
     const [messages, setMessages] = useState([
-        { role: 'assistant', content: "Hello! I'm your PM-AI Assistant. I can help you analyze project risks, breakdown tasks, or give you a status update. What's on your mind?" }
+        { role: 'assistant', content: "Hello! I'm your NexaAI Assistant. I can help you analyze project risks, breakdown tasks, or give you a status update. What's on your mind?" }
     ]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -132,7 +132,7 @@ const ChatUI = ({ projectId }: { projectId?: string }) => {
                     </div>
                 </div>
                 <p className="text-[10px] text-slate-400 text-center mt-3 font-bold uppercase tracking-[0.15em]">
-                    PM-AI utilizes decision intelligence to assist in project analytics.
+                    NexaAI utilizes decision intelligence to assist in project analytics.
                 </p>
             </div>
         </div>
